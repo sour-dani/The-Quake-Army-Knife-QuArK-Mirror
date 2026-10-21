@@ -1,0 +1,10 @@
+<author>DanielPharos</author>
+<headline>Quake in the browser</headline>
+
+<p>If you want to play Quake in your browser, <a target="_blank" href="https://quake-srp.pages.dev/">now you can!</a> The people making this "srp" (short for: slop rust port) version of Quake even made sure to make it as pixel-perfect matching with the original Quake as possible, so you won't even notice any difference.</p>
+
+<p>It's only the shareware episode, of course, but it works in both Chromium and Firefox browsers.</p>
+
+
+<p>Happy Quake-ing,<br>
+DanielPharos</p>
