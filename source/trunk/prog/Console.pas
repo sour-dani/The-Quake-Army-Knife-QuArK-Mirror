@@ -626,7 +626,7 @@ begin
  if P>=ConsoleHeight then Dec(P, ConsoleHeight);
  Clipboard2:=P;
  More:=GetTickCount;
- Display.Repaint;
+ Display.Invalidate;
 end;
 
 procedure TConsoleForm.DisplayMouseUp(Sender: TObject;
@@ -657,10 +657,10 @@ begin
     if I>=ConsoleHeight then Dec(I, ConsoleHeight);
    until I=Clipboard2;
 
-   H:=GlobalAlloc(GMEM_MOVEABLE or GMEM_DDESHARE, Length(Text)+1); //FIXME: Confusing Bytes for Characters; this won't work in Unicode!
+   H:=GlobalAlloc(GMEM_MOVEABLE or GMEM_DDESHARE, (Length(Text)+1)*SizeOf(Char));
    if H=0 then
     LogAndRaiseLastOSError(LoadStr1Fallback(4464, Fallback4464));
-   Move(PChar(Text)^, GlobalLock(H)^, Length(Text)+1); //FIXME: Confusing Bytes for Characters; this won't work in Unicode!
+   Move(PChar(Text)^, GlobalLock(H)^, (Length(Text)+1)*SizeOf(Char));
    GlobalUnlock(H);
 
    if OpenClipboard(Handle) = false then
@@ -677,7 +677,7 @@ begin
    end;
   end;
  Clipboard2:=Clipboard1;
- Display.Repaint;
+ Display.Invalidate;
 end;
 
 procedure TConsoleForm.DisplayMouseMove(Sender: TObject;
@@ -707,7 +707,7 @@ begin
     begin
      Clipboard1:=P1;
      Clipboard2:=P2;
-     Display.Repaint;
+     Display.Invalidate;
     end;
   end
  else
