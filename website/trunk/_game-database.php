@@ -182,9 +182,9 @@ $Games[] = new cGame(NULL ,'CEA' ,'Chaos Esque Anthology', 'CEA' ,NULL
                     ,NULL
                     ,NULL
                     );
-#https://sourceforge.net/projects/chaosesqueanthologyvolume2/
-#https://sourceforge.net/projects/chaosesqueanthologyvolume3/
-#https://sourceforge.net/projects/chaoseesquesupplemental/
+//FIXME: https://sourceforge.net/projects/chaosesqueanthologyvolume2/
+//FIXME: https://sourceforge.net/projects/chaosesqueanthologyvolume3/
+//FIXME: https://sourceforge.net/projects/chaoseesquesupplemental/
 $Games[] = new cGame('641a1' ,'CoD' ,'Call of Duty' ,'CoD' ,'cod1.gif'
                     ,NULL ,'https://en.wikipedia.org/wiki/Call_of_Duty_(video_game)' ,'Quake 3', FALSE #http://www.callofduty.com/
                     ,'Experience the cinematic intensity of World War II\'s epic battles.'
@@ -1407,6 +1407,13 @@ $Games[] = new cGame('650a7' ,'Q4' ,'Quake 4' ,'Q4' ,'quake4.gif'
                     ,array('Activision')
                     ,NULL
                     );
+/*$Games[] = new cGame(NULL ,'Q4A' ,'Quake 4: The Awakening' ,'Q4A' ,NULL
+                    ,NULL ,NULL ,'Doom 3', FALSE
+                    ,NULL
+                    ,array('Raven', 'Ritual')
+                    ,NULL
+                    ,NULL
+                    );*/ // Cancelled
 $Games[] = new cGame(NULL ,'QC' ,'Quake Champions' ,'QC' ,'qc.png'
                     ,'https://quake.bethesda.net/', 'https://en.wikipedia.org/wiki/Quake_Champions' ,'id Tech 6', TRUE
                     ,'The fast, skill-based arena-style competition that turned the original Quake games into multiplayer legends is making a triumphant return with Quake Champions.'
@@ -2038,6 +2045,13 @@ $Games[] = new cGame(NULL ,'WOLFYB' ,'Wolfenstein: Youngblood' ,'WOLFYB' ,NULL
                     ,array('Bethesda')
                     ,NULL
                     );
+/*$Games[] = new cGame(NULL ,'WOLF3' ,'Wolfenstein 3' ,'WOLF3' ,NULL
+                    ,NULL ,NULL ,NULL, FALSE
+                    ,NULL
+                    ,array('MachineGames', )
+                    ,NULL
+                    ,NULL
+                    );*/ //Not released yet
 $Games[] = new cGame(NULL ,'PAD' ,'World of Padman' ,'WoP' ,'wop.png'
                     ,'https://worldofpadman.net/' ,'https://en.wikipedia.org/wiki/World_of_Padman' ,'ioquake3', TRUE #http://www.worldofpadman.com/ #Was: Quake 3
                     ,'WoP is the domain of ENTE\'s comic strip super-hero bad-boy Padman and his motley crew, and their mission is to make your game with some seriously addictive fun, whatever your skill level, and whatever character role you jump into.'

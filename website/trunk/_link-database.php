@@ -453,6 +453,8 @@ $LinksGame[] = new cLinkGroup('Quake 4', 'Q4', array(
           ,new cLink('Q4 OpenCoop', 'https://www.moddb.com/mods/q4-opencoop', 'Quake4 Opencoop is mod for playing Quake4 cooperatively.')
           ,new cLink('Quake 4 Hi Def', 'https://www.moddb.com/mods/quake-4-hi-def', "Updating Quake 4's graphics, improved textures and models, full shadows map files")
           ,new cLink('Quake 4: Rivarez Mod', 'https://www.moddb.com/mods/quake-4-rivarez-mod', 'This mod makes changes in game graphics and gameplay.')
+          ,new cLink('openQ4', 'https://www.moddb.com/mods/openq4', 'The modern way to play Quake 4')
+          ,new cLink('Quake 4 Awakening alpha', 'https://archive.org/details/quake-4-awakening-leaked-alpha')
            ));
 
 $LinksGame[] = new cLinkGroup('Quake Live', 'QL', array(
