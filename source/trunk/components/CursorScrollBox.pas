@@ -45,6 +45,7 @@ type
     FOnPaint: TCSBPaintEvent;
     FDisplayHPos, FDisplayVPos: Integer;
     FOnScroll{, FOnScrolling}: TNotifyEvent;
+    PreviousMessage: DWORD;
     procedure SetDisplayHPos(nPos: Integer);
     procedure SetDisplayVPos(nPos: Integer);
     procedure wmSetCursor(var Msg: TWMSetCursor); message wm_SetCursor;
@@ -106,9 +107,6 @@ const
  IncrementMin   = 8;
  IncrementMax   = 128;
 
-var
- DernierMessage: DWORD;
-
 procedure Register;
 begin
   RegisterComponents('Exemples', [TCursorScrollBox, TDragSpeedButton]);
@@ -160,7 +158,7 @@ begin
  if (Msg.HitTest = htClient) and not (csDesigning in ComponentState) then
   begin
    nCursor:=Cursor;
-   if Assigned(@FOnSetCursor) then
+   if Assigned(FOnSetCursor) then
     FOnSetCursor(Self, nCursor);
    SetCursor(Screen.Cursors[nCursor]);
    Msg.Result:=1;
@@ -175,7 +173,7 @@ var
 begin
  inherited;
  nCursor:=crNoDrop;
- if Assigned(@FOnSetCursor) then
+ if Assigned(FOnSetCursor) then
   FOnSetCursor(Self, nCursor);
 end;
 
@@ -270,8 +268,9 @@ end;
 
 procedure TCursorScrollBox.Defilement(var Msg: TWMScroll; HorzScrollBar: TControlScrollBar);
 var
+ Delta: Integer;
  I: Integer;
- Temps, Delta: DWORD;
+ Temps: DWORD;
 const
  DeltaMin = 144;
  DeltaMax = 196;
@@ -285,17 +284,17 @@ begin
     if I < IncrementMax then
      begin
       Temps:=GetTickCount;
-      Delta:=Temps-DernierMessage;
+      Delta:=Integer(Temps-PreviousMessage);
       if Delta>DeltaMax then
        Delta:=DeltaMax
       else
        if Delta<DeltaMin then
         Delta:=DeltaMin;
-      I:=((I-4) * Integer(Delta)) shr 7 + 4;
+      I:=((I-4) * Delta) shr 7 + 4;
       if I > IncrementMax then
        I:=IncrementMax;
       HorzScrollBar.Increment:=I;
-      DernierMessage:=Temps;
+      PreviousMessage:=Temps;
      end;
    end;
   sb_EndScroll:
