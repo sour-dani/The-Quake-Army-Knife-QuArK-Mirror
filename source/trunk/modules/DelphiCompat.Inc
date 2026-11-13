@@ -64,4 +64,14 @@ https://quark.sourceforge.io/ - Contact information in AUTHORS.TXT
       {$ENDIF}
     {$ENDIF}
   {$ENDIF}
+{$ELSE}
+  {$IFDEF CPU16}
+    {$DEFINE CPU16BITS}
+  {$ENDIF}
+  {$IFDEF CPU32}
+    {$DEFINE CPU32BITS}
+  {$ENDIF}
+  {$IFDEF CPU64}
+    {$DEFINE CPU64BITS}
+  {$ENDIF}
 {$ENDIF}
