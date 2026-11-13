@@ -305,7 +305,7 @@ def UniformWrapRows(cp):
 
 #
 # The idea here is that at odd-numbered and quilt-end points, you
-#  take the actual derivatives, at intermedient end points you
+#  take the actual derivatives, at intermediate end points you
 #  take the average of the derivative in and the derivative out.
 #
 def dpdu(cp, i, j):
