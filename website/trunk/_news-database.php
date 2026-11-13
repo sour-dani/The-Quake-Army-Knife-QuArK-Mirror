@@ -404,4 +404,5 @@ $News[] = new cNews(6, mktime(0, 0, 0, 6, 22, 2026), NULL, 'news20260622.txt');
 $News[] = new cNews(6, mktime(0, 0, 0, 8, 15, 2026), NULL, 'news20260815.txt');
 $News[] = new cNews(6, mktime(0, 0, 0, 10, 9, 2026), NULL, 'news20261009.txt');
 $News[] = new cNews(6, mktime(0, 0, 0, 10, 21, 2026), NULL, 'news20261021.txt');
+$News[] = new cNews(6, mktime(0, 0, 0, 11, 12, 2026), NULL, 'news20261112.txt');
 ?>

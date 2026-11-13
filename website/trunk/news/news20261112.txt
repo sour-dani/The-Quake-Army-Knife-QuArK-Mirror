@@ -1,0 +1,8 @@
+<author>DanielPharos</author>
+<headline>Quake 4 expansion now playable</headline>
+
+<p><a target="_blank" href="https://www.moddb.com/mods/openq4/downloads">openQ4 recently released version 0.14.1</a>, which includes a playable version of the abandoned expansion for Quake 4: The Awakening. This basically adds a second campaign (finished with the use of AI), and openQ4 also has a lot of Quality of Life fixes. So what are you waiting for, marine?!</p>
+
+
+<p>Happy Quaking,<br>
+DanielPharos</p>
