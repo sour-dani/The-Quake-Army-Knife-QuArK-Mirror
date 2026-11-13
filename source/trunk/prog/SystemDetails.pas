@@ -259,7 +259,7 @@ type
     FName: String;
     FUser: String;
     FFirmware: String;
-    FSystemUpTime: {$ifdef Delphi2007orNewerCompiler}UInt64{$else}Int64{$endif}; //UInt64 is known to be broken before Delphi 2007, even if present. Borland also uses Int64 instead in ActiveX.pas //in ms
+    FSystemUpTime: UInt64; //in ms
     FBIOSExtendedInfo: String;
     FBIOSCopyright: String;
     FBIOSName: String;
@@ -277,7 +277,7 @@ type
     property Name: String read FName stored false;
     property User: String read FUser stored false;
     property Firmware: String read FFirmware stored false;
-    property SystemUpTime: {$ifdef Delphi2007orNewerCompiler}UInt64{$else}Int64{$endif} read FSystemUpTime stored false;
+    property SystemUpTime: UInt64 read FSystemUpTime stored false;
     property BIOSCopyright: String read FBIOSCopyright stored false;
     property BIOSDate: String read FBIOSDate stored false;
     property BIOSExtendedInfo: String read FBIOSExtendedInfo stored false;
@@ -2325,7 +2325,7 @@ end;
 { TWorkstation }
 
 {$IFDEF LogSensitiveInformation}
-function GetSystemUpTime: {$ifdef Delphi2007orNewerCompiler}UInt64{$else}Int64{$endif};
+function GetSystemUpTime: UInt64;
 begin
   if DelayFunc_GetTickCount64 then
     Result:=GetTickCount64
