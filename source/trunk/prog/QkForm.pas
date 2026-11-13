@@ -147,7 +147,7 @@ type
     MarsCap: TMarsColors;
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
-    {$IFDEF Delphi8orNewerCompiler}
+    {$IFDEF Delphi2006orNewerCompiler}
     procedure MouseWheelHandler(var Message: TMessage); override;
     {$ENDIF}
     function MenuShortcut(var Msg: TWMKeyDown) : Boolean;
@@ -417,10 +417,10 @@ begin
 end;
 {$ENDIF}
 
-//Somewhere after Delphi 7, somebody decided to change the way mousewheel control messages are handled.
+//In Delphi 2006+, somebody decided to change the way mousewheel control messages are handled.
 //Windows delivers them to the proper window, but Delphi wants to handle non-window child controls too.
 //So they decided to redirect ALL messages to the Form, breaking existing code. So let's restore this!
-{$IFDEF Delphi8orNewerCompiler} //FIXME: Not sure from what version onwards exactly.
+{$IFDEF Delphi2006orNewerCompiler} //FIXME: Is this REALLY needed?!
 procedure TQkForm.MouseWheelHandler(var Message: TMessage);
 begin
   with Message do
