@@ -310,10 +310,7 @@ begin
    B:=FindComponent('Ignore') as TButton;
    with B do
     begin
-     if IsPythonInited then
-      Caption:=LoadStr1(4614)
-     else
-      Caption:=Fallback4614;
+     Caption:=LoadStr1Fallback(4614, Fallback4614);
      Hint:=E.Message;
      ModalResult:=mrNone;
      OnClick:=AppExceptionMore;
@@ -363,10 +360,7 @@ begin
  {$IFDEF Delphi7orNewerCompiler}
  GetLocaleFormatSettings(LOCALE_SYSTEM_DEFAULT, DateFormat);
  {$ENDIF}
- if IsPythonInited then
-  L.Add(AdjustLineBreaks(FmtLoadStr1(4616, [QuArKFullVersion, FmtLoadStr1(5823, [QuArKUsedCompiler, DateToStr(QuArKCompileDate{$IFDEF Delphi7orNewerCompiler}, DateFormat{$ENDIF})]), ExceptAddrX, Pointer(GetModuleHandle(Nil))])))
- else
-  L.Add(Format(Fallback4616, [QuArKFullVersion, Format(Fallback5823, [QuArKUsedCompiler, DateToStr(QuArKCompileDate{$IFDEF Delphi7orNewerCompiler}, DateFormat{$ENDIF})]), ExceptAddrX, Pointer(GetModuleHandle(Nil))]));
+ L.Add(AdjustLineBreaks(FmtLoadStr1Fallback(4616, Fallback4616, [QuArKFullVersion, FmtLoadStr1Fallback(5823, Fallback5823, [QuArKUsedCompiler, DateToStr(QuArKCompileDate{$IFDEF Delphi7orNewerCompiler}, DateFormat{$ENDIF})]), ExceptAddrX, Pointer(GetModuleHandle(Nil))])));
  {$IFDEF Debug}
  L.Add('DEBUG VERSION');
  {$ENDIF}
@@ -380,10 +374,7 @@ begin
  else
   L.Add(Msg);
  L.Add(sLineBreak); //Note: This creates two linebreaks.
- if IsPythonInited then
-  L.Add(AdjustLineBreaks(LoadStr1(4617)))
- else
-  L.Add(Fallback4617);
+ L.Add(AdjustLineBreaks(LoadStr1Fallback(4617, Fallback4617)));
  Dlg:=GetParentForm(TControl(Sender));
  Delta:=DlgW - Dlg.Width;
  if Delta<0 then Delta:=0;

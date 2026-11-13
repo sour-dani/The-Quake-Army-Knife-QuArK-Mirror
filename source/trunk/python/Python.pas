@@ -731,8 +731,8 @@ implementation
 
 uses
   {$IFDEF Debug}QkObjects, {$ENDIF}
-  {$IFDEF DebugPythonLeak}{$IFNDEF PyProfiling}Classes,{$ENDIF} QConsts, PyObjects, Quarkx,{$ENDIF}
-  Windows, Forms, SysUtils, StrUtils, {Registry2,} QkExceptions,
+  {$IFDEF DebugPythonLeak}{$IFNDEF PyProfiling}Classes,{$ENDIF} QConsts, PyObjects,{$ENDIF}
+  Windows, Forms, SysUtils, StrUtils, {Registry2,} QkExceptions, Quarkx,
   ApplPaths, VersionNumbers, Logging, Platform;
 
 {$IFDEF DebugPythonLeak}
@@ -915,6 +915,14 @@ begin
 end;
 
 function InitializePython : Integer;
+const
+  Fallback5899 = '%s library loaded (version %s)';
+  Fallback5900 = 'Loaded %s library filename: %s';
+  Fallback5914 = 'Cannot parse Python version number %s!';
+  Fallback5915 = 'Unsupported, future version (%s) of Python found! QuArK might behave unpredictably!';
+  Fallback5916 = 'A different version (%s) of Python than supported found! QuArK might behave unpredictably!';
+  Fallback5917 = 'Unsupported version (%s) of Python found!';
+  Fallback5918 = 'Unable to load %s!';
 var
   obj1: PyObject;
   I: Integer;
@@ -1015,7 +1023,7 @@ begin
       P:=GetProcAddress(PythonLib, PythonProcList[I].Name);
       if P=Nil then
       begin
-        Log(LOG_PYTHON, LOG_CRITICAL, 'Unable to load %s!', [PythonProcList[I].Name]);
+        Log(LOG_PYTHON, LOG_CRITICAL, LoadStr1Fallback(5918, Fallback5918), [PythonProcList[I].Name]);
         Exit;
       end;
     end
@@ -1029,8 +1037,8 @@ begin
   Py_SetProgramName(ToPyChar(Application.Exename));
   Py_Initialize;
   s:=PyStrPas(Py_GetVersion());
-  Log(LOG_PYTHON, LOG_ALWAYS, '%s library loaded (version %s)', ['Python', s]); //LoadStr1(5899)
-  Log(LOG_PYTHON, LOG_VERBOSE, 'Loaded %s library filename: %s', ['Python', RetrieveModuleFilename(PythonLib)]); //LoadStr1(5900)
+  Log(LOG_PYTHON, LOG_ALWAYS, LoadStr1Fallback(5899, Fallback5899), ['Python', s]);
+  Log(LOG_PYTHON, LOG_VERBOSE, LoadStr1Fallback(5900, Fallback5900), ['Python', RetrieveModuleFilename(PythonLib)]);
   Result:=3;
 
   //Process Py_GetVersion to find version number. It is documented to be the version number, followed by a space, and its description.
@@ -1044,7 +1052,7 @@ begin
   try
     if VersionNumber.Count = 0 then
     begin
-      Log(LOG_WARNING, 'Cannot parse Python version number %s!', [s]);
+      Log(LOG_WARNING, FmtLoadStr1Fallback(5914, Fallback5914, [s]));
       Exit;
     end;
 
@@ -1052,21 +1060,21 @@ begin
     begin
       //Python 3 or larger: Proceed at own risk!
       FoundGoodVersion:=True;
-      LogAndWarn(Format('Unsupported, future version (%s) of Python found! QuArK might behave unpredictably!', [VersionNumberString]));
+      LogAndWarn(FmtLoadStr1Fallback(5915, Fallback5915, [VersionNumberString]));
     end
     else if VersionNumber.IsEqualOrGreater([2, 4]) then
     begin
       //Python 2.4 or higher: Supported!
       FoundGoodVersion:=True;
       if not VersionNumber.IsEqual([2, 4, 4]) then
-        LogAndWarn(Format('A different version (%s) of Python than supported found! QuArK might behave unpredictably!', [VersionNumberString]));
+        LogAndWarn(FmtLoadStr1Fallback(5916, Fallback5916, [VersionNumberString]));
     end
     else
       FoundGoodVersion:=False;
 
     if not FoundGoodVersion then
     begin
-      LogAndWarn(Format('Unsupported version (%s) of Python found!', [VersionNumberString]));
+      LogAndWarn(FmtLoadStr1Fallback(5917, Fallback5917, [VersionNumberString]));
       Exit;
     end;
     Result:=2;
@@ -1081,7 +1089,7 @@ begin
         P:=GetProcAddress(PythonLib, PythonProcList[I].Name);
         if P=Nil then
         begin
-          Log(LOG_PYTHON, LOG_CRITICAL, 'Unable to load %s!', [PythonProcList[I].Name]);
+          Log(LOG_PYTHON, LOG_CRITICAL, LoadStr1Fallback(5918, Fallback5918), [PythonProcList[I].Name]);
           Exit;
         end;
         PPointer(PythonProcList[I].Variable)^:=P;

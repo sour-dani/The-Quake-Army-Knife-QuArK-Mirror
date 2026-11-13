@@ -37,6 +37,7 @@ type
     EnterComboBox1: TEnterComboBox;
     Timer1: TTimer;
     constructor Create(AOwner: TComponent); override;
+    destructor Destroy; override;
     procedure DisplayPaint(Sender: TObject; DC: HDC; const rcPaint: TRect);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormCreate(Sender: TObject);
@@ -55,7 +56,6 @@ type
     procedure Timer1Timer(Sender: TObject);
     procedure MouseWheelDown(Sender: TObject; Shift: TShiftState; MousePos: TPoint; var Handled: Boolean); override;
     procedure MouseWheelUp(Sender: TObject; Shift: TShiftState; MousePos: TPoint; var Handled: Boolean); override;
-    destructor Destroy; override;
   private
     ConsoleFont: HFont;
     LineHeight: Integer;
@@ -496,10 +496,7 @@ procedure TConsoleForm.FormCreate(Sender: TObject);
 const
  Fallback6 = 'Console';
 begin
- if IsPythonInited then
-  Caption:=LoadStr1(6)
- else
-  Caption:=Fallback6;
+ Caption:=LoadStr1Fallback(6, Fallback6);
  Notebook1.ClientHeight:=ComboBox1.Height;
  ToolbarButton971.Height:=ComboBox1.Height;
  UpdateRunningProcesses;
@@ -636,6 +633,8 @@ procedure TConsoleForm.DisplayMouseUp(Sender: TObject;
   Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
 const
  GracePeriod = 200; //in ms
+ Fallback4456 = 'Copy text to clipboard ?';
+ Fallback4464 = 'Failed to allocate global memory';
 var
  Text, S: String;
  I, J: Integer;
@@ -644,7 +643,7 @@ begin
  if PipeBuffer=nil then Exit;
  if Clipboard1=Clipboard2 then Exit;
  if ((GetTickCount<More) or (GetTickCount>More+GracePeriod))
- and (MessageDlg(LoadStr1(4456), mtConfirmation, [mbYes, mbNo], 0) = mrYes) then
+ and (MessageDlg(LoadStr1Fallback(4456, Fallback4456), mtConfirmation, [mbYes, mbNo], 0) = mrYes) then
   begin
    I:=Clipboard1;
    repeat
@@ -660,17 +659,19 @@ begin
 
    H:=GlobalAlloc(GMEM_MOVEABLE or GMEM_DDESHARE, Length(Text)+1); //FIXME: Confusing Bytes for Characters; this won't work in Unicode!
    if H=0 then
-    //FIXME: Log or raise error?
-    Exit;
+    LogAndRaiseLastOSError(LoadStr1Fallback(4464, Fallback4464));
    Move(PChar(Text)^, GlobalLock(H)^, Length(Text)+1); //FIXME: Confusing Bytes for Characters; this won't work in Unicode!
    GlobalUnlock(H);
+
    if OpenClipboard(Handle) = false then
     RaiseLastOSError;
    try
     EmptyClipboard;
     if SetClipboardData(CF_TEXT, H) = 0 then
-     //FIXME: Log or raise error?
-     GlobalFree(H);
+     begin
+      LogWindowsError(GetLastError, 'ConsoleForm.DisplayMouseUp');
+      GlobalFree(H);
+     end;
    finally
     CloseClipboard;
    end;

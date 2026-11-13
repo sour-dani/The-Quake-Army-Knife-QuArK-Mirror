@@ -47,6 +47,8 @@ procedure ConnectToPython;
 procedure ShutdownPython;
 function LoadStr1(I: Integer) : String;
 function FmtLoadStr1(I: Integer; const Args: array of const) : String;
+function LoadStr1Fallback(I: Integer; const Fallback: String) : String;
+function FmtLoadStr1Fallback(I: Integer; const Fallback: String; const Args: array of const) : String;
 function PyNoResult : PyObject;{$IFDEF Delphi2005orNewerCompiler} {inline;}{$ENDIF}
 function GetEmptyTuple : PyObject;{$IFDEF Delphi2005orNewerCompiler} inline;{$ENDIF}
 procedure SimpleDestructor(o: PyObject); cdecl;
@@ -3452,6 +3454,22 @@ end;
 function FmtLoadStr1(I: Integer; const Args: array of const) : String;
 begin
  Result:=Format(LoadStr1(I), Args);
+end;
+
+function LoadStr1Fallback(I: Integer; const Fallback: String) : String;
+begin
+ if IsPythonInited then
+  Result:=LoadStr1(I)
+ else
+  Result:=Fallback;
+end;
+
+function FmtLoadStr1Fallback(I: Integer; const Fallback: String; const Args: array of const) : String;
+begin
+ if IsPythonInited then
+  Result:=FmtLoadStr1(I, Args)
+ else
+  Result:=Fallback;
 end;
 
 procedure ClickForm(nForm: TForm);

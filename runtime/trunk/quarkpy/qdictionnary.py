@@ -549,6 +549,7 @@ Strings = {
     4461: "Unknown value '%s' for setting '%s'",
     4462: "expected a 3D matrix",
     4463: "Invalid quaternion operation",
+    4464: "Failed to allocate global memory",
 
     4614: "&More >>",
     4616: "                     *** EXCEPTION REPORT ***\n\nVersion: %s\nCompiled with: %s\nAddress in the program: 0x%p (base: 0x%p)",
@@ -1188,6 +1189,11 @@ Strings = {
     5911: "not enough data",
     5912: "unexpected data",
     5913: "unexpected end of data",
+    5914: "Cannot parse Python version number %s!",
+    5915: "Unsupported, future version (%s) of Python found! QuArK might behave unpredictably!",
+    5916: "A different version (%s) of Python than supported found! QuArK might behave unpredictably!",
+    5917: "Unsupported version (%s) of Python found!",
+    5918: "Unable to load %s!",
 
     # 6000 .. 6099: Reserved for all 3D renderers
     6000: "Unable to create SceneObject//%s",
