@@ -37,11 +37,10 @@ global $personsdatabase;
 global $DidSearch;
 global $SearchResult;
 $DidSearch = false;
-$SearchResult = NULL;
-if (isset($SearchName) and ($SearchName != ''))
+$SearchResult = array();
+if ((!is_null($SearchName)) and ($SearchName !== ''))
 {
 	$DidSearch = true;
-	$SearchResult = array();
 
 	$noperson = count($personsdatabase);
 	for ($person = 0; $person < $noperson; $person++)
@@ -55,8 +54,6 @@ if (isset($SearchName) and ($SearchName != ''))
 }
 else
 {
-	$SearchResult = array();
-
 	$TmpList = array();
 	$noperson = count($personsdatabase);
 	for ($person = 0; $person < $noperson; $person++)
